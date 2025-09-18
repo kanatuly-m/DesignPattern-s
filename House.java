@@ -1,19 +1,17 @@
 public class House {
-    private final int floors;
-    private final int rooms;
-    private final boolean garage;
-    private final boolean garden;
-    private final String roofType;
-    private final String address;
+    private int floors;
+    private int rooms;
+    private boolean garage;
+    private boolean garden;
+    private String roofType;
+    private String address;
 
-    private House(Builder builder) {
-        this.floors = builder.floors;
-        this.rooms = builder.rooms;
-        this.garage = builder.garage;
-        this.garden = builder.garden;
-        this.roofType = builder.roofType;
-        this.address = builder.address;
-    }
+    public void setFloors(int floors) { this.floors = floors; }
+    public void setRooms(int rooms) { this.rooms = rooms; }
+    public void setGarage(boolean garage) { this.garage = garage; }
+    public void setGarden(boolean garden) { this.garden = garden; }
+    public void setRoofType(String roofType) { this.roofType = roofType; }
+    public void setAddress(String address) { this.address = address; }
 
     @Override
     public String toString() {
@@ -25,46 +23,5 @@ public class House {
                 ", roofType='" + roofType + '\'' +
                 ", address='" + address + '\'' +
                 '}';
-    }
-
-    public static class Builder {
-        private final int floors;
-        private final int rooms;
-        private boolean garage = false;
-        private boolean garden = false;
-        private String roofType = "standard";
-        private String address = "unspecified";
-
-        public Builder(int floors, int rooms) {
-            if (floors <= 0 || rooms <= 0) {
-                throw new IllegalArgumentException("Floors and rooms must be positive");
-            }
-            this.floors = floors;
-            this.rooms = rooms;
-        }
-
-        public Builder garage(boolean value) {
-            this.garage = value;
-            return this;
-        }
-
-        public Builder garden(boolean value) {
-            this.garden = value;
-            return this;
-        }
-
-        public Builder roofType(String value) {
-            this.roofType = value;
-            return this;
-        }
-
-        public Builder address(String value) {
-            this.address = value;
-            return this;
-        }
-
-        public House build() {
-            return new House(this);
-        }
     }
 }
